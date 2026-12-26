@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """Unofficial terminal client: servers, channels and chat. Usage: python3 yapterm.py"""
-import collections, threading, zlib, datetime, getpass, json, os, readline, re, sys, urllib.error, urllib.parse, urllib.request, uuid
+import collections, threading, zlib, datetime, getpass, json, os, re, sys, urllib.error, urllib.parse, urllib.request, uuid
+
+try:
+    import readline  # line editing; not available on Windows
+except ImportError:
+    readline = None
+
+if os.name == "nt":
+    os.system("")  # enables ANSI colors in the Windows console
 
 BASE = "https://api.yapper.website"
 AUTH = "https://dnfkuqzddwvtdojzgmdm.supabase.co"
@@ -133,7 +141,7 @@ def aggiorna(cid, stop):
                 righe = mostra(carica(cid), solo_nuovi=True)
                 if righe and not stop.is_set():
                     print("\r\033[K" + "\n".join(righe))
-                    print("> " + readline.get_line_buffer(), end="", flush=True)
+                    print("> " + (readline.get_line_buffer() if readline else ""), end="", flush=True)
         except RuntimeError:
             pass  # try again at the next round
 
