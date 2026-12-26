@@ -1,3 +1,5 @@
+<img src="yapterm_icon.png" width="128" alt="yapterm icon">
+
 # yapterm
 
 An unofficial terminal client for Yapin’, for Linux, macOS and Windows, no GUI needed. Not affiliated with or endorsed by Yapin’.
