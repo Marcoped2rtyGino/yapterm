@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Panel interface for yapterm.py (keep both files in the same folder)."""
-import curses, datetime, locale, re, sys, textwrap, time
+import datetime, locale, re, sys, textwrap, time
+try:
+    import curses
+except ImportError:
+    sys.exit("curses is missing. On Windows run: py -m pip install windows-curses")
 import yapterm as yt
 
 stato = ""
@@ -136,7 +140,7 @@ def app(win):
                 scorri = max(0, scorri - 10)
             elif k in (curses.KEY_BACKSPACE, "\x7f", "\b"):
                 testo = testo[:-1]
-            elif k in ("\n", curses.KEY_ENTER) and focus == "lista":
+            elif k in ("\n", "\r", curses.KEY_ENTER) and focus == "lista":
                 nome, tipo, i = voci(dati, aperti, nuovi)[sel]
                 if tipo == "gruppo":
                     aperti ^= {i}
@@ -145,7 +149,7 @@ def app(win):
                     yt.numeri.clear(); yt.messaggi.clear(); righe.clear()
                     nuovi.pop(cid, None)
                     aggiorna()
-            elif k in ("\n", curses.KEY_ENTER) and cid and testo:
+            elif k in ("\n", "\r", curses.KEY_ENTER) and cid and testo:
                 invio, stato, scorri = testo, "", 0
                 if invio == "/more" and yt.messaggi:
                     aggiorna(min(m["created_at"] for m in yt.messaggi.values()))
