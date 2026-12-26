@@ -2,9 +2,7 @@
 
 # yapterm
 
-An unofficial terminal client for Yapin’, for Linux, macOS and Windows, no GUI needed. Not affiliated with or endorsed by Yapin’.
-
-> **Warning:** Yapin’s Terms of Service restrict automating normal user accounts outside the official bot API. Read them before using this client. You use it at your own risk. It is meant for manual use only: no spam, bots or scraping.
+An UNOFFICIAL terminal client for Yapin’, for Linux, macOS and Windows, no GUI needed. Not affiliated with or endorsed by Yapin’.
 
 ## Features
 
